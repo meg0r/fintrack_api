@@ -1,6 +1,6 @@
 from datetime import datetime
 from pydantic import EmailStr, Field, BaseModel, ConfigDict
-from typing import Literal, Optional
+from typing import Literal, Optional, List
 from decimal import Decimal
 
 class UserCreate(BaseModel):
@@ -48,3 +48,16 @@ class TransactionUpdate(BaseModel):
     category_id: Optional[int]=None
     description: Optional[str]=Field(None,min_length=1,max_length=255)
     occurred_at: Optional[datetime]=None
+
+class CategorySummary(BaseModel):
+    category_id: int
+    category_name: str
+    type: str
+    total: Decimal
+
+class AnalyticsSummaryResponse(BaseModel):
+    month:str
+    total_income:Decimal
+    total_expense:Decimal
+    balance:Decimal
+    by_category:List[CategorySummary]
